@@ -244,7 +244,7 @@ nav.scroll{display:flex;gap:6px;background:var(--pane);border-bottom:1px solid v
  <div class="vw">
   <div class="thumbs" id="thumbs"></div>
   <div><div class="vbar"><b id="vtitle"></b><button id="vprev">‹ ก่อนหน้า</button><button id="vnext">ถัดไป ›</button><button id="vzoom">ขยาย</button><button id="vtext">ดูข้อความหน้านี้</button><a id="vopen" href="pages/p1.jpg" target="_blank" rel="noopener" style="color:var(--water)">เปิดภาพเต็ม</a></div>
-  <div class="stage" id="stage"><img id="vimg" alt="หน้าเอกสาร" src="pages/p1.jpg"></div></div>
+  <div class="stage" id="stage"><img id="vimg" alt="หน้าเอกสาร"></div></div>
  </div>
 </div></section>
 
@@ -363,10 +363,10 @@ $('#tcopy').onclick=e=>copy(D.pages.map(p=>`=== หน้า ${p.p}: ${p.title} 
 drawT();
 
 /* ---------- document viewer + references ---------- */
-let cur=1;
-const openDoc=(n,go=true)=>{cur=n;const P=D.pages[n-1];$('#vimg').src=`pages/p${n}.jpg`;$('#vimg').alt=`หน้า ${n} ${P.title}`;$('#vopen').href=`pages/p${n}.jpg`;$('#vtitle').textContent=`หน้า ${n} · ${P.title}`;
+let cur=1;const IC={};const img=(path,el)=>{const get=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob()});if(!IC[path])IC[path]=get(path).catch(()=>get(path.replace('pages/',''))).then(b=>URL.createObjectURL(b));IC[path].then(u=>{el.src=u}).catch(()=>{el.alt='โหลดภาพไม่สำเร็จ: '+path})};
+const openDoc=(n,go=true)=>{cur=n;const P=D.pages[n-1];img(`pages/p${n}.jpg`,$('#vimg'));$('#vimg').alt=`หน้า ${n} ${P.title}`;IC[`pages/p${n}.jpg`]?.then(u=>$('#vopen').href=u);$('#vtitle').textContent=`หน้า ${n} · ${P.title}`;
  document.querySelectorAll('#thumbs button').forEach(b=>b.setAttribute('aria-current',+b.dataset.n===n));if(go)$('#doc').scrollIntoView({behavior:'smooth'})};
-$('#thumbs').innerHTML=D.pages.map(p=>`<button data-n="${p.p}"><img src="pages/t${p.p}.jpg" alt="" loading="lazy">หน้า ${p.p}</button>`).join('');
+$('#thumbs').innerHTML=D.pages.map(p=>`<button data-n="${p.p}"><img data-t="pages/t${p.p}.jpg" alt="">หน้า ${p.p}</button>`).join('');document.querySelectorAll('#thumbs img').forEach(i=>img(i.dataset.t,i));
 $('#thumbs').onclick=e=>{const b=e.target.closest('button');if(b)openDoc(+b.dataset.n,false)};
 $('#vprev').onclick=()=>openDoc(cur>1?cur-1:9,false);$('#vnext').onclick=()=>openDoc(cur<9?cur+1:1,false);
 const zoom=()=>{$('#stage').classList.toggle('z');$('#vzoom').textContent=$('#stage').classList.contains('z')?'พอดีกรอบ':'ขยาย'};$('#vzoom').onclick=zoom;$('#vimg').onclick=zoom;
