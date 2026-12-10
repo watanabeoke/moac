@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คลังข้อมูลเกษตรและสหกรณ์ สำหรับกรมพัฒนาที่ดิน</title>
+<meta name="claude:search" content="เว็บแสดงและค้นหาข้อความทั้งหมดจากเอกสารสรุปสถิติการเกษตรและสหกรณ์ 9 หน้า ทั้งระดับประเทศ รายภาค และรายจังหวัด ผู้ใช้ค้นหาคำ กรองและเรียงตารางจังหวัด เปรียบเทียบภาค และคัดลอกข้อมูลเป็น CSV หน้าตาเป็นแท่งหน้าตัดดินสีน้ำตาล-เขียว พร้อมมุมมองการใช้ข้อมูลร่วมกับงานพัฒนาที่ดิน หมอดินอาสา และแปลงใหญ่ มีแดชบอร์ดกราฟที่กรองตามภาคและกลุ่มจังหวัดได้ และภาพหน้าเอกสารต้นฉบับทุกหน้าสำหรับอ้างอิง">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a field officer's data handbook — calm, exact, every number findable
+   IDEA: a soil survey core sample — each region is a column of layered land
+   PICTURE: four soil cores scaled to land area, layered agri / ALRO / other
+   COLOUR and TYPE: white ground, deep soil brown, rice green, water blue accent; Anuphan + IBM Plex Sans Thai
+   LAYOUT: search first, cores beside headline figures, then tables region by region */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16110d);--ink:light-dark(#22170f,#efe6dc);--mut:light-dark(#6d5f53,#b3a596);--soil:light-dark(#3a2618,#2a1c12);--soil2:light-dark(#8a5a32,#a8733f);--ochre:light-dark(#d9a441,#d9a441);--green:light-dark(#4f7a24,#8dbb4f);--water:light-dark(#1a72aa,#5fb0e6);--line:light-dark(#e6ddd3,#3a2f26);--pane:light-dark(#faf6f1,#1f1812);--hl:light-dark(#ffe58a,#6b5410)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;font-weight:600;line-height:1.15;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:auto}
+.note{font-size:13px;color:var(--mut)}mark{background:var(--hl);color:inherit;border-radius:2px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-weight:600;background:var(--pane)}.tbox th{position:sticky;top:0;z-index:1}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+button,select,input{font:inherit;font-size:16px;color:inherit}button,select{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--pane);cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--soil);color:#f4ece2}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end}
+.hero h1{font-size:clamp(30px,4.2vw,48px);color:#fff}
+.hero p{color:#d9cbbb;max-width:60ch;margin:0 0 18px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px;margin:18px 0 22px}
+.kpis b{display:block;font:600 clamp(21px,3vw,32px)/1.15 Anuphan,sans-serif;color:#fff}.kpis span{font-size:13.5px;color:#cdbdab}
+.sbox{display:flex;gap:8px;flex-wrap:wrap}
+.sbox input{flex:1 1 260px;min-height:50px;padding:0 16px;border-radius:10px;border:2px solid var(--ochre);background:#fff;color:#22170f}
+.sbox button{background:var(--ochre);color:#22170f;border:0;font-weight:600}
+.cores{display:flex;gap:clamp(8px,2vw,22px);align-items:flex-end;height:clamp(280px,36vw,400px);padding-bottom:4px}
+.core{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;cursor:pointer;background:none;border:0;padding:0;color:inherit;min-height:0}
+.tube{width:100%;max-width:110px;border-radius:12px 12px 6px 6px;overflow:hidden;display:flex;flex-direction:column;box-shadow:inset -10px 0 0 rgba(0,0,0,.18),inset 6px 0 0 rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25)}
+.tube i{display:block;position:relative}
+.l-oth{background:repeating-linear-gradient(170deg,#b9a48b 0 7px,#c9b59c 7px 14px)}
+.l-ag{background:repeating-linear-gradient(175deg,#6b4325 0 9px,#7a4e2c 9px 16px)}
+.l-alro{background:repeating-linear-gradient(175deg,#c9902f 0 8px,#d9a441 8px 15px)}
+.core em{font-style:normal;font-size:13.5px;margin-top:8px;text-align:center;line-height:1.3}.core em b{display:block;font-size:15px;color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#d9cbbb;margin-top:12px}.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+nav.scroll{display:flex;gap:6px;background:var(--pane);border-bottom:1px solid var(--line);padding:6px max(5vw,16px)}nav.scroll a{flex:none;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}nav.scroll a:hover{background:var(--line)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <h1>ข้อมูลเกษตรและสหกรณ์ทั้งฉบับ ค้นได้ทุกคำ พร้อมใช้กับงานพัฒนาที่ดิน</h1>
+   <p>ถอดข้อความครบ 9 หน้าของเอกสารสรุปสถิติ (สผง. ณ ต.ค. 68) มาจัดเป็นตารางจังหวัด ภาค สินค้า งบประมาณ และข้อความต้นฉบับ ค้นหา กรอง และคัดลอกไปใช้ต่อได้</p>
+   <div class="kpis">
+    <div><b>147.73 ล้านไร่</b><span>พื้นที่การเกษตร (46.06% ของประเทศ)</span></div>
+    <div><b>8.83 ล้านราย</b><span>เกษตรกรผู้ขึ้นทะเบียน</span></div>
+    <div><b>77,016 คน</b><span>หมอดินอาสาที่บันทึกในระบบ</span></div>
+    <div><b>5,216.88 ล้านบาท</b><span>งบ พด. ปี 2569 (+9.9% จากปี 68)</span></div>
+   </div>
+   <form class="sbox" id="sform" role="search"><input id="q" type="search" placeholder="ค้นหา เช่น ทุเรียน, ขอนแก่น, หมอดิน, ส.ป.ก." aria-label="ค้นหาทั้งเอกสาร" autocomplete="off"><button>ค้นหา</button></form>
+  </div>
+  <div>
+   <div class="cores" id="cores" aria-label="แท่งหน้าตัดพื้นที่รายภาค"></div>
+   <div class="legend"><span><i class="l-alro"></i>พื้นที่ ส.ป.ก.</span><span><i class="l-ag"></i>พื้นที่เกษตรอื่น</span><span><i class="l-oth"></i>พื้นที่นอกการเกษตร</span><span>ความสูง = พื้นที่รวมของภาค</span></div>
+  </div>
+ </div>
+</header>
+<nav class="scroll" aria-label="ส่วนของหน้า"><a href="#dash">แดชบอร์ด</a><a href="#doc">หน้าเอกสารอ้างอิง</a><a href="#results">ผลค้นหา</a><a href="#ldd">ใช้ร่วมกับ พด.</a><a href="#prov">รายจังหวัด</a><a href="#region">รายภาค</a><a href="#goods">สินค้าเกษตร</a><a href="#nat">ภาพรวมประเทศ</a><a href="#moac">งบและบุคลากร กษ.</a><a href="#plans">แผนและนโยบาย</a><a href="#text">ข้อความต้นฉบับ</a><a href="#notes">หมายเหตุข้อมูล</a></nav>
+
+
+<style>
+.refs{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}.refs:empty{display:none}
+.ref{min-height:32px;padding:0 10px;font-size:13.5px;border-radius:99px;border:1px solid var(--soil2);background:transparent;color:var(--ink)}
+.ref::before{content:"";display:inline-block;width:10px;height:12px;margin-right:6px;border:1.5px solid currentColor;border-radius:2px;vertical-align:-1px}
+#dash{background:var(--pane);border-bottom:1px solid var(--line)}
+.fbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0 18px}
+.fbar label{display:grid;gap:4px;font-size:13px;color:var(--mut)}.fbar select{min-width:150px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{min-height:40px;border-radius:99px;padding:0 14px}.chip[aria-pressed=true]{color:#fff;border-color:transparent}
+.dk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px;margin-bottom:18px}
+.dk div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px}.dk b{display:block;font:600 clamp(20px,2.4vw,26px)/1.2 Anuphan,sans-serif;white-space:nowrap}.dk span{font-size:13px;color:var(--mut)}
+.dg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}@media(max-width:900px){.dg{grid-template-columns:1fr}}
+.pane{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.pane.w{grid-column:1/-1}
+.pane h3{font-size:17px;margin-bottom:4px}.ph{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:6px}
+.cv{position:relative;height:320px}.cv.tall{height:min(560px,70vh)}
+</style>
+<section class="band" id="dash"><div class="wrap">
+ <h2>แดชบอร์ด: กรองตามภาค กลุ่มจังหวัด และตัวชี้วัด</h2>
+ <div class="fbar">
+  <div><div class="note" style="margin-bottom:4px">ภาค</div><div class="chips" id="fchips"></div></div>
+  <label>กลุ่มจังหวัด<select id="fgroup"><option value="">ทุกกลุ่ม</option></select></label>
+  <label>ตัวชี้วัดรายจังหวัด<select id="fmetric"></select></label>
+  <label>แสดง<select id="ftop"><option value="15">15 อันดับ</option><option value="25" selected>25 อันดับ</option><option value="999">ทั้งหมด</option></select></label>
+  <button id="freset">ล้างตัวกรอง</button>
+ </div>
+ <div class="dk" id="dkpi"></div>
+ <div class="dg">
+  <div class="pane w"><div class="ph"><h3 id="c1t">จังหวัดเรียงตามตัวชี้วัด</h3><div class="refs" data-ref="4,5,6,7,8,9"></div></div><div class="cv tall"><canvas id="c1"></canvas></div><p class="note">กดแท่งเพื่อเปิดรายละเอียดจังหวัด · สีตามภาค</p></div>
+  <div class="pane"><div class="ph"><h3>พื้นที่เกษตร เทียบพื้นที่แปลงใหญ่</h3><div class="refs" data-ref="6,7,8,9"></div></div><div class="cv"><canvas id="c2"></canvas></div><p class="note">ขนาดวงกลมตามจำนวนประชากร</p></div>
+  <div class="pane"><div class="ph"><h3>การใช้ที่ดินเกษตรรายภาค (ล้านไร่)</h3><div class="refs" data-ref="6,7,8,9"></div></div><div class="cv"><canvas id="c3"></canvas></div></div>
+  <div class="pane"><div class="ph"><h3>ชลประทานและน้ำรายภาค</h3><select id="c4s" aria-label="มุมมองน้ำ"><option value="irr">พื้นที่ในและนอกเขตชลประทาน (ล้านไร่)</option><option value="water">น้ำในอ่างขนาดกลางและใหญ่ (ล้าน ลบ.ม.)</option></select></div><div class="cv"><canvas id="c4"></canvas></div><div class="refs" data-ref="1,6,7,8,9"></div></div>
+  <div class="pane"><div class="ph"><h3>เศรษฐกิจครัวเรือนเกษตร 66/67 (บาท)</h3><div class="refs" data-ref="6,7,8,9"></div></div><div class="cv"><canvas id="c5"></canvas></div></div>
+  <div class="pane"><div class="ph"><h3>พื้นที่ปลูกรายภาค (ไร่)</h3><select id="c6s" aria-label="เลือกสินค้า"></select></div><div class="cv"><canvas id="c6"></canvas></div><div class="refs" data-ref="6,7,8,9"></div></div>
+  <div class="pane"><div class="ph"><h3>อาสาสมัครเกษตรรายภาค (ราย)</h3><select id="c7s" aria-label="เลือกประเภทอาสาสมัคร"></select></div><div class="cv"><canvas id="c7"></canvas></div><div class="refs" data-ref="1,6,7,8,9"></div></div>
+  <div class="pane"><div class="ph"><h3>งบประมาณรายหน่วยงาน กษ. (ล้านบาท)</h3><label class="note"><input type="checkbox" id="c8x" checked> ไม่รวม ชป.</label></div><div class="cv tall"><canvas id="c8"></canvas></div><div class="refs" data-ref="3"></div></div>
+  <div class="pane w"><div class="ph"><h3>แปลงใหญ่ที่จัดตั้งรายปี 2559–2568</h3><div class="refs" data-ref="1"></div></div><div class="cv"><canvas id="c9"></canvas></div></div>
+ </div>
+ <p class="note">ตัวกรองภาคและกลุ่มจังหวัดใช้กับตัวเลขสรุปและกราฟทุกกราฟ งบประมาณและแปลงใหญ่รายปีเป็นข้อมูลระดับประเทศ จึงไม่เปลี่ยนตามตัวกรอง</p>
+</div></section>
+
+<style>
+#results{background:var(--pane);border-bottom:1px solid var(--line)}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-top:12px}
+.rc{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px}.rc h3{font-size:16px;margin-bottom:6px}.rc ul{margin:0;padding-left:18px;font-size:14.5px}.rc li{margin:3px 0}
+.rc a{color:var(--water)}
+</style>
+<section class="band" id="results" hidden><div class="wrap"><h2 id="rh">ผลการค้นหา</h2><div class="rg" id="rg"></div></div></section>
+
+<style>
+.uc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px;margin:18px 0 26px}
+.uc div{border-top:4px solid var(--green);background:var(--pane);padding:14px 16px;border-radius:0 0 10px 10px}.uc h3{font-size:17px}.uc p{margin:0;font-size:15px}
+.bars{display:grid;gap:10px}.bar{display:grid;grid-template-columns:11em minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:14.5px}
+.bar s{display:block;height:20px;border-radius:4px;background:var(--soil2);text-decoration:none}.bar b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}@media(max-width:820px){.two{grid-template-columns:1fr}.bar{grid-template-columns:7.5em minmax(0,1fr) 6.5em}}
+.tag{display:inline-block;font-size:12.5px;padding:1px 8px;border-radius:99px;background:var(--hl);margin-left:6px;vertical-align:2px}
+</style>
+<section class="band" id="ldd"><div class="wrap">
+ <h2>ใช้ข้อมูลชุดนี้ร่วมกับกรมพัฒนาที่ดินได้ 6 ทาง</h2><div class="refs" data-ref="1,3,6,7,8,9"></div>
+ <p class="note">ข้อเสนอการใช้งานจัดทำจากข้อมูลในเอกสาร ตัวชี้วัดที่มีป้าย “คำนวณ” เป็นค่าที่หน้าเว็บคำนวณเพื่อประกอบการวางแผน ไม่ใช่ตัวเลขทางการ</p>
+ <div class="uc">
+  <div><h3>1. เลือกพื้นที่เป้าหมายตรวจวิเคราะห์ดิน</h3><p>จับคู่แปลงใหญ่ 11,404 แปลง (7.76 ล้านไร่) กับชุดดินของ พด. เพื่อทำค่าวิเคราะห์ดินรายแปลงและปุ๋ยสั่งตัด ตารางรายจังหวัดแสดงสัดส่วนพื้นที่แปลงใหญ่ต่อพื้นที่เกษตร ใช้หาจังหวัดที่ยังขยายได้</p></div>
+  <div><h3>2. จัดกำลังหมอดินอาสา</h3><p>หมอดิน 77,016 คนทั่วประเทศ เทียบพื้นที่เกษตรที่ดูแลต่อคนในแต่ละภาค ภาคใต้มีภาระสูงสุด ใช้ประกอบการรับสมัครและอบรมเพิ่ม</p></div>
+  <div><h3>3. แหล่งน้ำในไร่นานอกเขตชลประทาน</h3><p>พื้นที่นอกเขตชลประทานรวม 112.28 ล้านไร่ (อีสาน 55.73) ขณะที่บ่อจิ๋วมี 617,346 แห่ง เป็นฐานวางแผนบ่อน้ำในไร่นาและระบบอนุรักษ์ดินและน้ำ</p></div>
+  <div><h3>4. ปุ๋ยและการปรับปรุงดินตามพืชหลัก</h3><p>ใช้พื้นที่ ผลผลิตต่อไร่ ต้นทุน และจังหวัดผลิตมาก 5 อันดับแรกของแต่ละพืช กำหนดลำดับความสำคัญคำแนะนำปุ๋ยเคมี อินทรีย์ และพืชปุ๋ยสดรายพืช</p></div>
+  <div><h3>5. พื้นที่ ส.ป.ก. ร่วมกับ ส.ป.ก.</h3><p>ที่ดิน ส.ป.ก. 36.64 ล้านไร่ (24.8% ของพื้นที่เกษตร) เกษตรกร 3.02 ล้านคน เป็นพื้นที่ทำงานร่วมด้านฟื้นฟูดินเสื่อมโทรมและวางแผนการใช้ที่ดิน</p></div>
+  <div><h3>6. เชื่อมฐานข้อมูลด้วยชื่อจังหวัดและกลุ่มจังหวัด</h3><p>ทุกตารางใช้ชื่อจังหวัดเดียวกัน 77 จังหวัด พร้อมกลุ่มจังหวัด อำเภอ ตำบล คัดลอก CSV ไปเชื่อมกับข้อมูลชุดดิน แผนที่การใช้ที่ดิน หรือ Agri-Map ได้ทันที</p></div>
+ </div>
+ <div class="two">
+  <div><h3>พื้นที่เกษตรต่อหมอดินอาสา 1 คน <span class="tag">คำนวณ</span></h3><div class="bars" id="b-soil"></div><p class="note">พื้นที่เกษตรรายภาค ÷ หมอดินที่บันทึกในระบบรายภาค (ภาคกลางรวมภาคตะวันออก)</p></div>
+  <div><h3>งบประมาณกรมพัฒนาที่ดิน (ล้านบาท)</h3><div class="bars" id="b-ldd"></div><p class="note">พด. ปี 2569 = <span id="ldd-share"></span> ของงบ กษ. · บุคลากรตามกรอบ 3,255 คน (ข้าราชการ 1,490 ลูกจ้างประจำ 214 พนักงานราชการ 1,551)</p></div>
+ </div>
+ <div class="two" style="margin-top:26px">
+  <div><h3>พื้นที่นอกเขตชลประทาน (ล้านไร่)</h3><div class="bars" id="b-irr"></div></div>
+  <div><h3>หมอดินอาสาเทียบเป้าหมาย</h3><div class="bars" id="b-vol"></div><p class="note">อาสาสมัครเกษตร (อกษ.) 16 ประเภท ข้อมูลบันทึกในระบบ ณ 10 ต.ค. 68</p></div>
+ </div>
+</div></section>
+
+<style>
+#prov{background:var(--pane)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 14px}.ctl input{min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);flex:1 1 200px}
+.tbox{max-height:70vh;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.tbox td{white-space:nowrap}.tbox tr.r{cursor:pointer}.tbox tr.r:hover td{background:var(--pane)}
+.flag{color:#c0392b;font-weight:600}
+.card{margin-top:16px;border:2px solid var(--soil2);border-radius:12px;padding:16px;background:var(--bg)}.card dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px 18px;margin:8px 0}.card dt{font-size:13px;color:var(--mut)}.card dd{margin:0;font-weight:600}
+</style>
+<section class="band" id="prov"><div class="wrap">
+ <h2>77 จังหวัด: ประชากร พื้นที่ และแปลงใหญ่</h2><div class="refs" data-ref="4,5,6,7,8,9"></div>
+ <div class="ctl">
+  <input id="pq" type="search" placeholder="กรองชื่อจังหวัดหรือกลุ่มจังหวัด" aria-label="กรองจังหวัด">
+  <select id="preg" aria-label="ภาค"><option value="">ทุกภาค</option></select>
+  <button id="pcsv">คัดลอก CSV</button><span class="note" id="pcount"></span>
+ </div>
+ <div class="tbox"><table id="pt"><thead><tr></tr></thead><tbody></tbody></table></div>
+ <p class="note">กดหัวคอลัมน์เพื่อเรียง · กดแถวเพื่อดูรายละเอียดจังหวัด · % พื้นที่เกษตรคำนวณใหม่จากพื้นที่รวมและพื้นที่เกษตร ตัวเลขสีแดงคือจังหวัดที่ร้อยละในต้นฉบับไม่ตรงกับการคำนวณ</p>
+ <div id="pcard"></div>
+</div></section>
+
+<style>
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 18px}.tabs button[aria-selected=true]{background:var(--soil);color:#fff;border-color:var(--soil)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.grid3 table{font-size:14px}
+</style>
+<section class="band" id="region"><div class="wrap">
+ <h2>เปรียบเทียบรายภาค</h2><div class="refs" data-ref="6,7,8,9"></div>
+ <div class="tabs" id="rtabs" role="tablist"></div>
+ <div class="grid3" id="rbody"></div>
+</div></section>
+
+<section class="band" id="goods" style="background:var(--pane)"><div class="wrap">
+ <h2>สินค้าเกษตรสำคัญ: พื้นที่ ผลผลิต ต้นทุน ราคา และจังหวัดผลิตมาก</h2><div class="refs" data-ref="1,6,7,8,9"></div>
+ <div class="ctl"><select id="gsel" aria-label="ระดับข้อมูล"></select><input id="gq" type="search" placeholder="กรองชื่อสินค้าหรือจังหวัด" aria-label="กรองสินค้า"><button id="gcsv">คัดลอก CSV</button></div>
+ <div class="scroll"><table id="gt" class="stack"><thead></thead><tbody></tbody></table></div>
+ <p class="note">ราคาที่เกษตรกรขายได้ ณ ก.ย. 68 · ที่มา Fact Sheet ประจำวันจันทร์ที่ 6 ต.ค. 68 และสารสนเทศเศรษฐกิจการเกษตร ปี 2567</p>
+</div></section>
+
+<section class="band" id="nat"><div class="wrap">
+ <h2>ภาพรวมประเทศ: เกษตรกร รายได้ครัวเรือน และแปลงใหญ่</h2><div class="refs" data-ref="1"></div>
+ <div class="grid3" id="natbody"></div>
+</div></section>
+
+<section class="band" id="moac" style="background:var(--pane)"><div class="wrap">
+ <h2>งบประมาณและบุคลากร กระทรวงเกษตรและสหกรณ์</h2><div class="refs" data-ref="2,3"></div>
+ <p>งบประมาณประเทศปี 2569 3.7806 ล้านล้านบาท กษ. ได้รับ 131,640.93 ล้านบาท (3.48%) · บุคลากรตามกรอบ 83,393 ราย (31 ต.ค. 67) · หน่วยงานในกำกับ: สร. 15 ส่วนราชการ 4 รัฐวิสาหกิจ 3 องค์การมหาชน</p>
+ <div class="grid3" id="moacbody"></div>
+</div></section>
+
+<style>.plan ul{padding-left:20px;margin:.3em 0 1em}.plan li{margin:3px 0}</style>
+<section class="band plan" id="plans"><div class="wrap">
+ <h2>แผนและนโยบายที่เกี่ยวข้อง</h2><div class="refs" data-ref="2,3,4"></div>
+ <div class="grid3">
+  <div><h3>วิสัยทัศน์ กษ.</h3><ul><li>ปี 69: เกษตรกรมีคุณภาพชีวิตที่ดี มีรายได้เพิ่มขึ้น</li><li>ปี 66–70: เกษตรกรมีคุณภาพชีวิตที่ดี มีรายได้เพิ่มขึ้นไม่น้อยกว่าร้อยละ 10 ต่อปี</li></ul>
+   <h3>SDGs ที่ กษ. เกี่ยวข้อง (9 จาก 17)</h3><ul><li>1 ขจัดความยากจน · 2 ขจัดความหิวโหย (หลัก) · 3 สุขภาพ · 6 น้ำและสุขอนามัย · 8 การเติบโตและการจ้างงาน · 12 การผลิตและบริโภคยั่งยืน · 13 สภาพภูมิอากาศ · 14 ทรัพยากรทางทะเล · 15 ระบบนิเวศบนบก หยุดความเสื่อมโทรมของที่ดิน</li></ul></div>
+  <div><h3>ยุทธศาสตร์ชาติ 20 ปี (กษ. เกี่ยวข้อง 5 ด้าน)</h3><ul><li>1 ความมั่นคง · 2 ความสามารถในการแข่งขัน (หลัก) · 4 โอกาสและความเสมอภาค · 5 การเติบโตที่เป็นมิตรกับสิ่งแวดล้อม · 6 ระบบบริหารจัดการภาครัฐ</li></ul>
+   <h3>แผนแม่บท (15 จาก 23 ฉบับ)</h3><ul><li>01 ความมั่นคง, 03 การเกษตร (หลัก), 05 ท่องเที่ยว, 06 เมืองน่าอยู่อัจฉริยะ, 07 โครงสร้างพื้นฐาน, 08 SMEs, 09 เขตเศรษฐกิจพิเศษ, 15 พลังทางสังคม, 16 เศรษฐกิจฐานราก, 18 การเติบโตอย่างยั่งยืน, 19 การบริหารจัดการน้ำ, 20 บริการประชาชน, 21 ต่อต้านทุจริต, 22 กฎหมาย, 23 วิจัยและนวัตกรรม</li></ul></div>
+  <div><h3>แผนพัฒนาฯ ฉบับที่ 13 (11 จาก 13 หมุดหมาย)</h3><ul><li>หมุดหมาย 1, 2, 5, 6, 7, 8, 9, 10, 11, 12, 13 — เด่นคือ 1 สินค้าเกษตรมูลค่าสูง · 10 เศรษฐกิจหมุนเวียนและคาร์บอนต่ำ · 11 ลดความเสี่ยงภัยธรรมชาติ</li></ul>
+   <h3>แผน BCG 2564–2570</h3><ul><li>กษ. เกี่ยวข้องทุกยุทธศาสตร์ ตั้งแต่ความยั่งยืนของฐานทรัพยากร ถึงการตอบสนองกระแสโลก</li></ul>
+   <h3>ทางออกหนี้เกษตรกร 6 ข้อ (สถาบันป๋วยฯ)</h3><ul><li>90% ของครัวเรือนเกษตรมีหนี้ เฉลี่ย 450,000 บาท · แก้ระบบการเงินฐานราก · แก้หนี้เดิม · เติมหนี้ใหม่อย่างยั่งยืน · เพิ่มศักยภาพเกษตรกร · สร้างภูมิคุ้มกันทางการเงิน · ปรับนโยบายช่วยเหลือของรัฐ</li></ul></div>
+ </div>
+ <p class="note">รายละเอียดครบทุกบรรทัดอยู่ในส่วนข้อความต้นฉบับ หน้า 2–4</p>
+</div></section>
+
+<style>
+#text{background:var(--pane)}
+.pg{border:1px solid var(--line);border-radius:10px;background:var(--bg);margin-bottom:14px}
+.pg summary{cursor:pointer;padding:12px 16px;font-weight:600;min-height:44px}.pg pre{margin:0;padding:0 16px 16px;white-space:pre-wrap;font:14.5px/1.65 "IBM Plex Sans Thai",sans-serif;max-height:65vh;overflow:auto}
+</style>
+<section class="band" id="text"><div class="wrap">
+ <h2>ข้อความต้นฉบับครบ 9 หน้า</h2>
+ <div class="ctl"><input id="tq" type="search" placeholder="ไฮไลต์คำในข้อความต้นฉบับ" aria-label="ค้นในข้อความต้นฉบับ"><button id="tall">เปิดทุกหน้า</button><button id="tcopy">คัดลอกข้อความทั้งหมด</button><span class="note" id="tcount"></span></div>
+ <div id="pages"></div>
+ <p class="note">ถอดจากไฟล์ PDF โดยตรง หน้า 1 เป็นอินโฟกราฟิกที่ฝังฟอนต์ไม่สมบูรณ์ จึงแก้คำที่เพี้ยนบ่อยให้แล้ว และตรวจตารางสินค้าในหน้า 1 กับภาพหน้าเอกสาร ลำดับบรรทัดในหน้าแผนภาพอาจสลับตามการจัดวาง</p>
+</div></section>
+
+
+<style>
+#doc .vw{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px}
+.thumbs{display:grid;gap:8px;align-content:start;max-height:78vh;overflow:auto;padding-right:4px}
+.thumbs button{padding:4px;height:auto;background:var(--bg);border:2px solid var(--line);border-radius:8px;text-align:left;font-size:13px}
+.thumbs button[aria-current=true]{border-color:var(--soil2)}.thumbs img{display:block;width:100%;border-radius:4px}
+.stage{background:#5a4b3f;border-radius:12px;overflow:auto;max-height:78vh}.stage img{display:block;width:100%;height:auto;margin:auto;cursor:zoom-in}.stage.z img{width:200%;max-width:none;cursor:zoom-out}
+.vbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}.vbar b{font-family:Anuphan,sans-serif;font-size:18px;margin-right:auto}
+@media(max-width:700px){#doc .vw{grid-template-columns:1fr}.thumbs{grid-auto-flow:column;grid-auto-columns:110px;max-height:none;overflow-x:auto}}
+</style>
+<section class="band" id="doc"><div class="wrap">
+ <h2>หน้าเอกสารต้นฉบับสำหรับอ้างอิง</h2>
+ <p class="note" style="margin-top:-6px">ภาพจากไฟล์ PDF ทั้ง 9 หน้า ปุ่ม “หน้า N” ทุกส่วนของเว็บจะเปิดหน้านั้นที่นี่ กดภาพเพื่อขยาย 2 เท่า</p>
+ <div class="vw">
+  <div class="thumbs" id="thumbs"></div>
+  <div><div class="vbar"><b id="vtitle"></b><button id="vprev">‹ ก่อนหน้า</button><button id="vnext">ถัดไป ›</button><button id="vzoom">ขยาย</button><button id="vtext">ดูข้อความหน้านี้</button><a id="vopen" href="pages/p1.jpg" target="_blank" rel="noopener" style="color:var(--water)">เปิดภาพเต็ม</a></div>
+  <div class="stage" id="stage"><img id="vimg" alt="หน้าเอกสาร" src="pages/p1.jpg"></div></div>
+ </div>
+</div></section>
+
+<section class="band" id="notes"><div class="wrap">
+ <h2>หมายเหตุคุณภาพข้อมูล</h2><div class="refs" data-ref="1,5,6,7,8"></div>
+ <ul>
+  <li>ร้อยละพื้นที่เกษตรในต้นฉบับไม่ตรงกับการคำนวณ 4 จังหวัด: น่าน (0.44 → 20.45), แพร่ (7.55 → 17.54), ชัยนาท (1.16 → 81.15), ลพบุรี (3.40 → 63.41) หน้าเว็บใช้ค่าคำนวณ</li>
+  <li>ตารางแปลงใหญ่ภาคกลาง: แถวสระแก้ว (51 แปลง 1,923 ราย 35,636 ไร่) ซ้ำกับแถวสมุทรสาคร และผลรวมรายจังหวัดได้ 1,606 แปลง เทียบยอดภาค 1,583 แปลง ควรตรวจกับ co-farm.doae.go.th</li>
+  <li>“ภาคกลาง” ในหน้า 5–8 รวมกรุงเทพฯ และภาคตะวันออก 8 จังหวัด ส่วนหน้า 4 แยกภาคตะวันออกเป็นกลุ่มจังหวัดของตนเอง</li>
+  <li>พื้นที่ ส.ป.ก. อีสานในหน้า 1 = 18.588 ล้านไร่ ส่วนหน้า 7 (30 ก.ย. 68) = 18.611 ล้านไร่ ต่างกันตามวันที่ข้อมูล</li>
+  <li>ประชากรหน้า 5 พิมพ์ 65,8846,560 ซึ่งผลรวมรายจังหวัดยืนยันเป็น 65,846,560 คน</li>
+  <li>ที่มาตามเอกสาร: Fact Sheet 6 ต.ค. 68, สถิติการเกษตรของประเทศไทย ปี 2567, สารสนเทศเศรษฐกิจการเกษตร ปี 2567, rid.go.th, alro.go.th, cad.go.th, co-farm.doae.go.th, sceb.doae.go.th, alc.doae.go.th, asa-center.doae.go.th, data.moac.go.th, farmerone.oae.go.th, กรมการปกครอง (ก.ย. 68)</li>
+ </ul>
+ <p class="note">ถอดข้อความและจัดโครงสร้างจากเอกสารที่ได้รับ · ตัวชี้วัดที่ติดป้าย “คำนวณ” เป็นค่าประกอบการวางแผน ไม่ใช่ตัวเลขทางการ</p>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f=(n,d=0)=>n==null||n===''?'–':Number(n).toLocaleString('th-TH',{minimumFractionDigits:d,maximumFractionDigits:d});
+const RE=s=>new RegExp(s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');
+const hl=(t,q)=>q?esc(t).replace(RE(esc(q)),m=>`<mark>${m}</mark>`):esc(t);
+const copy=async(t,b)=>{try{await navigator.clipboard.writeText(t);b.textContent='คัดลอกแล้ว'}catch(e){b.textContent='คัดลอกไม่ได้'}setTimeout(()=>b.textContent=b.dataset.t,1600)};
+document.querySelectorAll('button').forEach(b=>b.dataset.t=b.textContent);
+const bars=(el,rows,fmt,color)=>{const m=Math.max(...rows.map(r=>r[1]));el.innerHTML=rows.map(r=>`<div class="bar"><span>${esc(r[0])}</span><s style="width:${(r[1]/m*100).toFixed(1)}%;${color?'background:'+color:''}"></s><b>${fmt(r)}</b></div>`).join('')};
+const csv=rows=>rows.map(r=>r.map(v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\n');
+
+fetch('data.json').then(r=>r.json()).then(D=>{
+const RN=Object.keys(D.regions),short={'ภาคเหนือ':'เหนือ','ภาคตะวันออกเฉียงเหนือ':'อีสาน','ภาคกลาง':'กลาง+ตะวันออก','ภาคใต้':'ใต้'};
+D.prov.forEach(p=>{p.lpShare=p.ag?p.lpRai/(p.ag*1e6)*100:0;p.flag=Math.abs(p.agPct-p.agPctSrc)>.2});
+
+/* cores */
+const mx=Math.max(...RN.map(r=>D.regions[r].area));
+$('#cores').innerHTML=RN.map(r=>{const d=D.regions[r],o=d.area-d.ag,a=d.ag-d.alroArea;return `<button class="core" data-r="${esc(r)}" title="${esc(r)}"><span class="tube" style="height:${(d.area/mx*82).toFixed(1)}%"><i class="l-oth" style="flex:${o}"></i><i class="l-ag" style="flex:${a}"></i><i class="l-alro" style="flex:${d.alroArea}"></i></span><em><b>${esc(short[r])}</b>${f(d.ag,1)} / ${f(d.area,1)} ล้านไร่</em></button>`}).join('');
+$('#cores').addEventListener('click',e=>{const b=e.target.closest('.core');if(b){showRegion(b.dataset.r);$('#region').scrollIntoView({behavior:'smooth'})}});
+
+/* LDD bars */
+bars($('#b-soil'),RN.map(r=>[short[r],D.regions[r].ag*1e6/D.regions[r].vol['หมอดิน']]),r=>f(r[1])+' ไร่');
+bars($('#b-ldd'),[['ปี 2567',4470.10],['ปี 2568',4748.76],['ปี 2569',5216.88]],r=>f(r[1],2),'var(--green)');
+$('#ldd-share').textContent=(5216.88/131640.93*100).toFixed(2)+'%';
+bars($('#b-irr'),RN.map(r=>[short[r],D.regions[r].irr[4]]),r=>f(r[1],2)+' / '+f(D.regions[RN.find(x=>short[x]===r[0])].ag,1),'var(--water)');
+bars($('#b-vol'),D.natVol.slice().sort((a,b)=>b[2]-a[2]).slice(0,8).map(v=>[v[0],v[2],v[1]]),r=>f(r[1])+' ('+(r[1]/r[2]*100).toFixed(0)+'%)');
+
+/* provinces */
+const C=[['name','จังหวัด'],['region','ภาค'],['group','กลุ่มจังหวัด'],['amphoe','อำเภอ',1],['tambon','ตำบล',1],['pop','ประชากร',1],['area','พื้นที่รวม (ล้านไร่)',3],['ag','พื้นที่เกษตร (ล้านไร่)',3],['agPct','% เกษตร',2],['lpN','แปลงใหญ่ (แปลง)',1],['lpFarmers','เกษตรกรแปลงใหญ่',1],['lpRai','พื้นที่แปลงใหญ่ (ไร่)',1],['lpShare','% แปลงใหญ่/พื้นที่เกษตร',2]];
+let sk='ag',sd=-1;$('#preg').innerHTML+=RN.map(r=>`<option>${esc(r)}</option>`).join('');
+$('#pt thead tr').innerHTML=C.map(c=>`<th class="${c[2]?'n':''}" data-k="${c[0]}" tabindex="0" style="cursor:pointer">${c[1]}</th>`).join('');
+const plist=()=>{const q=$('#pq').value.trim(),rg=$('#preg').value;return D.prov.filter(p=>(!rg||p.region===rg)&&(!q||(p.name+p.group).includes(q))).sort((a,b)=>{const x=a[sk],y=b[sk];return(typeof x==='string'?x.localeCompare(y,'th'):(x??-1)-(y??-1))*sd})};
+const drawP=()=>{const L=plist();$('#pcount').textContent=L.length+' จังหวัด';$('#pt tbody').innerHTML=L.map(p=>`<tr class="r" data-n="${esc(p.name)}">`+C.map(c=>{const v=p[c[0]];if(!c[2])return`<td>${esc(c[0]==='region'?short[v]:v)}</td>`;const d=c[2]===1?0:c[2];return`<td class="n${c[0]==='agPct'&&p.flag?' flag':''}">${f(v,d)}</td>`}).join('')+'</tr>').join('');
+ document.querySelectorAll('#pt th').forEach(t=>t.textContent=C.find(c=>c[0]===t.dataset.k)[1]+(t.dataset.k===sk?(sd>0?' ▲':' ▼'):''))};
+$('#pt thead').addEventListener('click',e=>{const t=e.target.closest('th');if(!t)return;sd=sk===t.dataset.k?-sd:-1;sk=t.dataset.k;drawP()});
+$('#pt thead').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.click()});
+$('#pq').oninput=drawP;$('#preg').onchange=drawP;
+$('#pcsv').onclick=e=>copy(csv([C.map(c=>c[1]),...plist().map(p=>C.map(c=>typeof p[c[0]]==='number'?+p[c[0]].toFixed(4):p[c[0]]))]),e.currentTarget);
+const showProv=n=>{const p=D.prov.find(x=>x.name===n);if(!p)return;const R=D.regions[p.region],key=p.name==='อยุธยา'?'อยุธยา':p.name.replace('ประจวบคีรีขันธ์','ประจวบ');
+ const goods=R.goods.filter(g=>g.top.includes(p.name)||(p.name==='ประจวบคีรีขันธ์'&&g.top.includes('ประจวบ')));
+ $('#pcard').innerHTML=`<div class="card"><h3>${esc(p.name)} · ${esc(p.region)} · ${esc(p.group)}</h3><dl>
+ <div><dt>ประชากร (ชาย/หญิง)</dt><dd>${f(p.pop)} (${f(p.popM)} / ${f(p.popF)})</dd></div><div><dt>อำเภอ / ตำบล</dt><dd>${p.amphoe?f(p.amphoe)+' / '+f(p.tambon):'– (เขตการปกครองพิเศษ)'}</dd></div>
+ <div><dt>พื้นที่รวม / พื้นที่เกษตร</dt><dd>${f(p.area,3)} / ${f(p.ag,3)} ล้านไร่ (${f(p.agPct,2)}%)</dd></div>
+ <div><dt>แปลงใหญ่</dt><dd>${f(p.lpN)} แปลง · ${f(p.lpFarmers)} ราย · ${f(p.lpRai)} ไร่</dd></div>
+ <div><dt>พื้นที่แปลงใหญ่ต่อพื้นที่เกษตร <span class="tag">คำนวณ</span></dt><dd>${f(p.lpShare,2)}%</dd></div>
+ <div><dt>หมอดินของภาค / พื้นที่ต่อคน <span class="tag">คำนวณ</span></dt><dd>${f(R.vol['หมอดิน'])} คน · ${f(R.ag*1e6/R.vol['หมอดิน'])} ไร่</dd></div></dl>
+ <p style="margin:6px 0 0"><b>พืชที่จังหวัดนี้อยู่ใน 5 จังหวัดผลิตมากของภาค:</b> ${goods.length?goods.map(g=>esc(g.item)).join(' · '):'ไม่อยู่ในรายการ 5 อันดับแรกของสินค้าใด'}</p></div>`};
+$('#pt tbody').addEventListener('click',e=>{const r=e.target.closest('tr');if(r){showProv(r.dataset.n);$('#pcard').scrollIntoView({behavior:'smooth',block:'nearest'})}});
+drawP();
+
+/* regions */
+const T=(h,rows,nc)=>`<table><thead><tr>${h.map((x,i)=>`<th class="${i?'n':''}">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((v,i)=>`<td class="${i?'n':''}">${typeof v==='number'?f(v,Number.isInteger(v)?0:(nc||2)):esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+$('#rtabs').innerHTML=RN.map(r=>`<button role="tab" data-r="${esc(r)}">${esc(r)}</button>`).join('');
+$('#rtabs').onclick=e=>{const b=e.target.closest('button');if(b)showRegion(b.dataset.r)};
+const HHK=['รายได้รวม','รายได้เงินสดทางการเกษตร','รายได้เงินสดนอกการเกษตร','รายจ่ายรวม','รายจ่ายเงินสดทางการเกษตร','รายจ่ายเงินสดนอกการเกษตร','รายได้เงินสดสุทธิทางการเกษตร','รายได้เงินสดสุทธิครัวเรือน','เงินสดคงเหลือก่อนชำระหนี้','ทรัพย์สินดำเนินงานและหมุนเวียนปลายปี','ขนาดหนี้สินปลายปี','ขนาดครัวเรือน (คน)','ขนาดถือครองที่ดิน (ไร่/ครัวเรือน)'];
+const COOPK=['สหกรณ์ทั้งหมด','สหกรณ์การเกษตร','สหกรณ์ประมง','สหกรณ์นิคม','สหกรณ์ออมทรัพย์','สหกรณ์ร้านค้า','สหกรณ์บริการ','สหกรณ์เครดิตยูเนี่ยน'];
+function showRegion(r){const d=D.regions[r];document.querySelectorAll('#rtabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.r===r));
+ $('#rbody').innerHTML=`
+ <div><h3>พื้นที่และการใช้ที่ดินเกษตร (ล้านไร่)</h3>${T(['รายการ','ล้านไร่'],[['พื้นที่รวม',d.area],['พื้นที่เกษตร',d.ag],['นาข้าว',d.landuse[0]],['พืชไร่',d.landuse[1]],['สวนไม้ผล ไม้ยืนต้น',d.landuse[2]],['สวนผัก ไม้ดอก/ไม้ประดับ',d.landuse[3]],['อื่นๆ',d.landuse[4]]],2)}
+  <h3 style="margin-top:16px">ชลประทาน (ล้านไร่)</h3>${T(['รายการ','ล้านไร่'],[['ในเขตชลประทาน',d.irr[0]],['– โครงการขนาดใหญ่',d.irr[1]],['– โครงการขนาดกลาง',d.irr[2]],['– ขนาดเล็กและอื่นๆ',d.irr[3]],['นอกเขตชลประทาน',d.irr[4]]],2)}
+  <h3 style="margin-top:16px">น้ำในอ่างขนาดกลางและใหญ่ (ล้าน ลบ.ม.)</h3>${T(['รายการ','ล้าน ลบ.ม.'],[['ความจุที่ รนก.',d.water[0]],['ปริมาณน้ำในอ่าง',d.water[1]],['ใช้การ',d.water[2]],['รับได้อีก',d.water[3]]])}</div>
+ <div><h3>การจัดที่ดิน ส.ป.ก. (30 ก.ย. 68)</h3>${T(['ประเภท','ล้านไร่','ล้านคน'],[['รวมทุกประเภท',...d.alro[0]],['ที่เกษตรกรรม',...d.alro[1]],['ที่ชุมชน',...d.alro[2]],['ที่เอกชน',...d.alro[3]]],3)}
+  <h3 style="margin-top:16px">เศรษฐกิจครัวเรือนเกษตร ปี 66/67 (บาท/ครัวเรือน)</h3>${T(['รายการ','ค่า'],HHK.map((k,i)=>[k,d.hh[i]]))}
+  ${r==='ภาคเหนือ'?'<p class="note">รายได้รวมภาคเหนือในต้นฉบับพิมพ์ 363,5572 (ผลรวมถูกต้อง 363,557)</p>':''}</div>
+ <div><h3>สถาบันเกษตรกร</h3>${T(['รายการ','จำนวน'],[...COOPK.map((k,i)=>[k,d.coop[i]]),['กลุ่มเกษตรกร',d.fgroup],['วิสาหกิจชุมชน (30 มิ.ย. 68)',d.ce[0]],['– สมาชิกวิสาหกิจชุมชน',d.ce[1]],['ศพก.',d.alc[0]],['ศพก. เครือข่าย',d.alc[1]],['แปลงใหญ่ (แปลง)',d.lp[0]],['– เกษตรกร (ราย)',d.lp[1]],['– พื้นที่ (ไร่)',d.lp[2]]])}</div>
+ <div><h3>อาสาสมัครเกษตร (อกษ.) ${f(d.volTotal)} ราย</h3>${T(['ประเภท','ราย'],Object.entries(d.vol))}</div>
+ <div><h3>ทะเบียนเกษตรกรตามกิจกรรม</h3>${T(['กิจกรรม','ครัวเรือน','เกษตรกร (ราย)'],[['รวม',d.reg.total.hh,d.reg.total.farmers],...d.reg.rows.map(x=>[x.k,x.hh,x.farmers])])}</div>`}
+showRegion(RN[0]);
+
+/* goods */
+$('#gsel').innerHTML='<option value="nat">ระดับประเทศ</option>'+RN.map(r=>`<option>${esc(r)}</option>`).join('');
+const gData=()=>{const s=$('#gsel').value,q=$('#gq').value.trim();const L=s==='nat'?D.natGoods:D.regions[s].goods;return{s,L:L.filter(g=>!q||Object.values(g).join(' ').includes(q))}};
+const GH={nat:[['item','สินค้า'],['area','พื้นที่ผลิต'],['yield','ผลผลิตต่อไร่'],['prod','ผลผลิตต่อปี'],['cost','ต้นทุน'],['price','ราคาขาย']],reg:[['item','สินค้า (ปี)'],['area','พื้นที่ปลูก'],['prod','ผลผลิต'],['cost','ต้นทุน'],['price','ราคาที่เกษตรกรขายได้'],['top','จังหวัดผลิตมาก 5 อันดับ']]};
+const drawG=()=>{const{s,L}=gData(),h=GH[s==='nat'?'nat':'reg'],q=$('#gq').value.trim();$('#gt thead').innerHTML='<tr>'+h.map(c=>`<th>${c[1]}</th>`).join('')+'</tr>';$('#gt tbody').innerHTML=L.map(g=>'<tr>'+h.map(c=>`<td>${hl(g[c[0]],q)}</td>`).join('')+'</tr>').join('')||'<tr><td>ไม่พบสินค้าที่ตรงกับคำค้น</td></tr>'};
+$('#gsel').onchange=drawG;$('#gq').oninput=drawG;
+$('#gcsv').onclick=e=>{const{s,L}=gData(),h=GH[s==='nat'?'nat':'reg'];copy(csv([h.map(c=>c[1]),...L.map(g=>h.map(c=>g[c[0]]))]),e.currentTarget)};
+drawG();
+
+/* national */
+$('#natbody').innerHTML=`<div><h3>เกษตรกรและครัวเรือน</h3>${T(['รายการ','จำนวน'],[['เกษตรกรผู้ขึ้นทะเบียน (กสก. ปศ. กป.)',8832970],['ครัวเรือนเกษตรกร',7686497],['สมาชิกครัวเรือนเกษตร (3.66 คน/ครัวเรือน)',28132579],['ผู้ปลูกพืช',4202967],['ผู้เลี้ยงสัตว์',842415],['เพาะเลี้ยงสัตว์น้ำ',44796],['ปลูกพืชและเลี้ยงสัตว์',2168207],['ปลูกพืชและเพาะเลี้ยงสัตว์น้ำ',204122],['เลี้ยงสัตว์และเพาะเลี้ยงสัตว์น้ำ',19507],['ไร่นาสวนผสม',204483],['Smart Farmer',509996],['Young Smart Farmer',25925],['เกษตรกรทั่วไป',8297049],['สหกรณ์ / กลุ่มเกษตรกร / วิสาหกิจชุมชน',80016],['ศพก. / ศพก. เครือข่าย (พ.ย. 67)','882 / 15,073'],['บ่อจิ๋ว',617346]])}
+ <p class="note">GDP ภาคเกษตรปี 2567 มูลค่า 1,619,152 ล้านบาท (8.71% ของ GDP) ขยายตัว 5.32% · เกษตรกรในพื้นที่ ส.ป.ก. รวม 3.024 ล้านคน</p></div>
+ <div><h3>รายได้เงินสดครัวเรือนเกษตร (บาท/ครัวเรือน)</h3>${T(['รายการ','65/66','66/67','เพิ่ม/ลด'],D.hhNat.map(r=>[r[0],r[1],r[2],+(r[2]-r[1]).toFixed(2)]))}
+  <h3 style="margin-top:16px">พื้นที่ระดับประเทศ (ล้านไร่)</h3>${T(['รายการ','ล้านไร่'],[['พื้นที่ประเทศไทย',320.697],['พื้นที่การเกษตร',147.727],['พื้นที่ ส.ป.ก.',36.643],['ในเขตชลประทาน (24% ของพื้นที่เกษตร)',35.45],['นอกเขตชลประทาน',112.28]],3)}
+  <p class="note">น้ำในอ่างขนาดกลางและใหญ่ (พันล้าน ลบ.ม.): ความจุ 76.516 · น้ำในอ่าง 65.347 · ใช้การ 41.398 · รับได้อีก 11.169 · ชลประทานใหญ่/กลาง/เล็ก 19.03 / 6.82 / 9.60 ล้านไร่</p></div>
+ <div><h3>แปลงใหญ่ที่ตั้งใหม่รายปี</h3>${T(['ปี','แปลง','เกษตรกร (พันราย)','พื้นที่ (พันไร่)'],D.lpYears.map(r=>[String(r[0]),r[1],+r[2].toFixed(3),+r[3].toFixed(1)]),3)}
+  <p class="note">รวม 11,404 แปลง · 617,504 ราย · 7,755,771 ไร่</p></div>`;
+
+/* MOAC */
+$('#moacbody').innerHTML=`<div><h3>งบรายส่วนราชการ (ล้านบาท)</h3><div class="scroll">${T(['หน่วยงาน','2567','2568','2569'],D.budget,2).replace('<td class="">พด.</td>','<td class=""><b>พด. (กรมพัฒนาที่ดิน)</b></td>')}</div><p class="note">รวมทั้งสิ้น 119,710.69 / 124,232.22 / 131,640.93</p></div>
+ <div><h3>อัตรากำลังตามกรอบ (31 ต.ค. 67)</h3><div class="scroll">${T(['หน่วยงาน','ข้าราชการ','ลจ.ประจำ','พนง.ราชการ','รวม'],D.staff.map(s=>[...s,s[1]+s[2]+s[3]])).replace('<td class="">พด.</td>','<td class=""><b>พด.</b></td>')}</div><p class="note">รัฐวิสาหกิจ 3,766 ราย (ธ.ค. 65) · องค์การมหาชน 387 ราย (ก.ย. 64)</p></div>
+ <div><h3>งบ กษ. ตามประเภทงบ (ล้านบาท)</h3>${T(['ประเภท','2567','2568','2569'],D.budgetType,2)}
+  <h3 style="margin-top:16px">สป.กษ. ปี 2569</h3><p style="margin:0">งบ 1,417.56 ล้านบาท (1.08% ของ กษ.) อัตรากำลัง 1,927 คน มี 6 โครงการ เช่น พัฒนาระบบนิเวศดิจิทัลเพื่อการเกษตร (3.0 ล้านบาท) Sectoral CERT ด้านการเกษตร (34.6 ล้านบาท) 1 ท้องถิ่น 1 สินค้าเกษตรมูลค่าสูง (10.0 ล้านบาท) รายละเอียดอยู่ในข้อความต้นฉบับหน้า 2</p></div>`;
+
+/* pages */
+const drawT=()=>{const q=$('#tq').value.trim();let n=0;$('#pages').innerHTML=D.pages.map(p=>{const c=q?(p.text.match(RE(q))||[]).length:0;n+=c;return`<details class="pg" ${q&&c?'open':''} id="page-${p.p}"><summary>หน้า ${p.p} · ${esc(p.title)}${q?` — พบ ${c} ครั้ง`:''} <button class="ref" data-open="${p.p}">ดูภาพหน้า ${p.p}</button></summary><pre>${hl(p.text,q)}</pre></details>`}).join('');$('#tcount').textContent=q?`พบ ${n} ครั้ง`:''};
+let tt;$('#tq').oninput=()=>{clearTimeout(tt);tt=setTimeout(drawT,200)};
+$('#tall').onclick=()=>document.querySelectorAll('.pg').forEach(d=>d.open=true);
+$('#tcopy').onclick=e=>copy(D.pages.map(p=>`=== หน้า ${p.p}: ${p.title} ===\n${p.text}`).join('\n\n'),e.currentTarget);
+drawT();
+
+/* ---------- document viewer + references ---------- */
+let cur=1;
+const openDoc=(n,go=true)=>{cur=n;const P=D.pages[n-1];$('#vimg').src=`pages/p${n}.jpg`;$('#vimg').alt=`หน้า ${n} ${P.title}`;$('#vopen').href=`pages/p${n}.jpg`;$('#vtitle').textContent=`หน้า ${n} · ${P.title}`;
+ document.querySelectorAll('#thumbs button').forEach(b=>b.setAttribute('aria-current',+b.dataset.n===n));if(go)$('#doc').scrollIntoView({behavior:'smooth'})};
+$('#thumbs').innerHTML=D.pages.map(p=>`<button data-n="${p.p}"><img src="pages/t${p.p}.jpg" alt="" loading="lazy">หน้า ${p.p}</button>`).join('');
+$('#thumbs').onclick=e=>{const b=e.target.closest('button');if(b)openDoc(+b.dataset.n,false)};
+$('#vprev').onclick=()=>openDoc(cur>1?cur-1:9,false);$('#vnext').onclick=()=>openDoc(cur<9?cur+1:1,false);
+const zoom=()=>{$('#stage').classList.toggle('z');$('#vzoom').textContent=$('#stage').classList.contains('z')?'พอดีกรอบ':'ขยาย'};$('#vzoom').onclick=zoom;$('#vimg').onclick=zoom;
+$('#vtext').onclick=()=>{const d=$('#page-'+cur);d.open=true;d.scrollIntoView({behavior:'smooth'})};
+document.querySelectorAll('.refs').forEach(el=>el.innerHTML=el.dataset.ref.split(',').map(n=>`<button class="ref" data-open="${n}" title="${esc(D.pages[n-1].title)}">หน้า ${n}</button>`).join(''));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b){e.preventDefault();e.stopPropagation();openDoc(+b.dataset.open)}},true);
+openDoc(1,false);
+
+/* ---------- dashboard ---------- */
+if(window.Chart){
+const RC={'ภาคเหนือ':'#8a5a32','ภาคตะวันออกเฉียงเหนือ':'#d9a441','ภาคกลาง':'#4f7a24','ภาคใต้':'#1a72aa'};
+const cs=getComputedStyle(document.documentElement);Chart.defaults.font.family='"IBM Plex Sans Thai",sans-serif';Chart.defaults.font.size=13;
+Chart.defaults.color=cs.getPropertyValue('color')||'#22170f';Chart.defaults.color=getComputedStyle(document.body).color;Chart.defaults.borderColor='rgba(128,110,95,.18)';Chart.defaults.maintainAspectRatio=false;
+const M=[['ag','พื้นที่เกษตร (ล้านไร่)',3],['agPct','% พื้นที่เกษตรต่อพื้นที่จังหวัด',2],['area','พื้นที่รวม (ล้านไร่)',3],['pop','ประชากร (คน)',0],['lpN','แปลงใหญ่ (แปลง)',0],['lpFarmers','เกษตรกรแปลงใหญ่ (ราย)',0],['lpRai','พื้นที่แปลงใหญ่ (ไร่)',0],['lpShare','% พื้นที่แปลงใหญ่ต่อพื้นที่เกษตร',2],['tambon','จำนวนตำบล',0]];
+$('#fmetric').innerHTML=M.map(m=>`<option value="${m[0]}">${m[1]}</option>`).join('');
+const sel=new Set(RN);
+$('#fchips').innerHTML=RN.map(r=>`<button class="chip" data-r="${esc(r)}" aria-pressed="true" style="background:${RC[r]}">${esc(short[r])}</button>`).join('');
+const fillGroups=()=>{const v=$('#fgroup').value,gs=[...new Set(D.prov.filter(p=>sel.has(p.region)).map(p=>p.group))];$('#fgroup').innerHTML='<option value="">ทุกกลุ่ม</option>'+gs.map(g=>`<option${g===v?' selected':''}>${esc(g)}</option>`).join('')};
+const ch={};const mk=(id,cfg)=>{ch[id]?.destroy();ch[id]=new Chart($('#'+id),cfg)};
+const tipN=d=>c=>` ${c.dataset.label?c.dataset.label+': ':''}${f(c.parsed.x!==undefined&&c.chart.options.indexAxis==='y'?c.parsed.x:c.parsed.y,d)}`;
+function dash(){
+ const g=$('#fgroup').value,mk_=$('#fmetric').value,m=M.find(x=>x[0]===mk_),top=+$('#ftop').value;
+ const P=D.prov.filter(p=>sel.has(p.region)&&(!g||p.group===g)),R=RN.filter(r=>sel.has(r));
+ const sum=k=>P.reduce((a,p)=>a+(p[k]||0),0),ag=sum('ag'),ar=sum('area');
+ $('#dkpi').innerHTML=[[f(P.length),'จังหวัด'],[f(sum('pop')),'ประชากร (คน)'],[f(ag,2),'พื้นที่เกษตร (ล้านไร่)'],[ar?f(ag/ar*100,1)+'%':'–','สัดส่วนพื้นที่เกษตร'],[f(sum('lpN')),'แปลงใหญ่ (แปลง)'],[f(sum('lpFarmers')),'เกษตรกรแปลงใหญ่ (ราย)'],[f(sum('lpRai')),'พื้นที่แปลงใหญ่ (ไร่)'],[f(R.reduce((a,r)=>a+D.regions[r].vol['หมอดิน'],0)),'หมอดินอาสา (ของภาคที่เลือก)']].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+ const S=P.slice().sort((a,b)=>(b[mk_]||0)-(a[mk_]||0)).slice(0,top);
+ $('#c1t').textContent=`${m[1]} · ${S.length} จังหวัด`;$('#c1').parentElement.style.height=Math.max(320,S.length*22+60)+'px';
+ mk('c1',{type:'bar',data:{labels:S.map(p=>p.name),datasets:[{data:S.map(p=>p[mk_]),backgroundColor:S.map(p=>RC[p.region]),borderRadius:3}]},options:{indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+f(c.parsed.x,m[2])+' · '+short[S[c.dataIndex].region]}}},scales:{y:{ticks:{autoSkip:false}}},onClick:(e,el)=>{if(el[0]){const n=S[el[0].index].name;showProv(n);$('#pcard').scrollIntoView({behavior:'smooth'})}}}});
+ mk('c2',{type:'bubble',data:{datasets:R.map(r=>({label:short[r],backgroundColor:RC[r]+'b0',borderColor:RC[r],data:P.filter(p=>p.region===r).map(p=>({x:p.ag,y:p.lpRai/1000,r:Math.max(3,Math.sqrt(p.pop)/90),n:p.name}))}))},options:{plugins:{tooltip:{callbacks:{label:c=>` ${c.raw.n}: เกษตร ${f(c.raw.x,3)} ล้านไร่ · แปลงใหญ่ ${f(c.raw.y,1)} พันไร่`}}},scales:{x:{title:{display:true,text:'พื้นที่เกษตร (ล้านไร่)'}},y:{title:{display:true,text:'พื้นที่แปลงใหญ่ (พันไร่)'}}}}});
+ const LU=['นาข้าว','พืชไร่','สวนไม้ผล ไม้ยืนต้น','สวนผัก ไม้ดอก','อื่นๆ'],LC=['#c9a227','#8a5a32','#4f7a24','#7fb36a','#b9a48b'];
+ mk('c3',{type:'bar',data:{labels:R.map(r=>short[r]),datasets:LU.map((k,i)=>({label:k,data:R.map(r=>D.regions[r].landuse[i]),backgroundColor:LC[i]}))},options:{plugins:{tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${f(c.parsed.y,2)} ล้านไร่`}}},scales:{x:{stacked:true},y:{stacked:true}}}});
+ const w=$('#c4s').value==='water';
+ mk('c4',{type:'bar',data:{labels:R.map(r=>short[r]),datasets:w?[['ความจุ',0,'#b9a48b'],['น้ำในอ่าง',1,'#5fb0e6'],['ใช้การ',2,'#1a72aa'],['รับได้อีก',3,'#d9a441']].map(d=>({label:d[0],data:R.map(r=>D.regions[r].water[d[1]]),backgroundColor:d[2]})):[{label:'ในเขตชลประทาน',data:R.map(r=>D.regions[r].irr[0]),backgroundColor:'#1a72aa'},{label:'นอกเขตชลประทาน',data:R.map(r=>D.regions[r].irr[4]),backgroundColor:'#b9a48b'}]},options:{plugins:{tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${f(c.parsed.y,w?0:2)}`}}},scales:w?{}:{x:{stacked:true},y:{stacked:true}}}});
+ mk('c5',{type:'bar',data:{labels:R.map(r=>short[r]),datasets:[['รายได้รวม',0,'#4f7a24'],['รายจ่ายรวม',3,'#d9a441'],['ทรัพย์สินปลายปี',9,'#1a72aa'],['หนี้สินปลายปี',10,'#b33a3a']].map(d=>({label:d[0],data:R.map(r=>D.regions[r].hh[d[1]]),backgroundColor:d[2]}))},options:{plugins:{tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${f(c.parsed.y)} บาท`}}}}});
+ const it=$('#c6s').value,gv=R.map(r=>{const x=D.regions[r].goods.find(g=>g.item.split(' (')[0]===it);return x?+(x.area.match(/[\d,]+/)[0].replace(/,/g,'')):0});
+ mk('c6',{type:'bar',data:{labels:R.map(r=>short[r]),datasets:[{label:it,data:gv,backgroundColor:R.map(r=>RC[r]),borderRadius:4}]},options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${f(c.parsed.y)} ไร่`}}}}});
+ const vk=$('#c7s').value;
+ mk('c7',{type:'bar',data:{labels:R.map(r=>short[r]),datasets:[{label:vk,data:R.map(r=>D.regions[r].vol[vk]),backgroundColor:R.map(r=>RC[r]),borderRadius:4}]},options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${f(c.parsed.y)} ราย · พื้นที่เกษตร ${f(D.regions[R[c.dataIndex]].ag*1e6/(c.parsed.y||1))} ไร่ต่อคน`}}}}});
+}
+const B=()=>{const L=D.budget.filter(b=>!($('#c8x').checked&&b[0]==='ชป.')).sort((a,b)=>b[3]-a[3]);
+ mk('c8',{type:'bar',data:{labels:L.map(b=>b[0]),datasets:[2567,2568,2569].map((y,i)=>({label:'ปี '+y,data:L.map(b=>b[i+1]),backgroundColor:['#c9b59c','#a8733f','#3a2618'][i]}))},options:{indexAxis:'y',plugins:{tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${f(c.parsed.x,2)} ล้านบาท`}}},scales:{y:{ticks:{autoSkip:false,color:c=>L[c.index]?.[0]==='พด.'?'#4f7a24':undefined,font:c=>L[c.index]?.[0]==='พด.'?{weight:'bold'}:{}}}}}})};
+mk('c9',{data:{labels:D.lpYears.map(r=>r[0]),datasets:[{type:'bar',label:'แปลงที่จัดตั้ง',data:D.lpYears.map(r=>r[1]),backgroundColor:'#8a5a32',yAxisID:'y'},{type:'line',label:'พื้นที่ (พันไร่)',data:D.lpYears.map(r=>r[3]),borderColor:'#4f7a24',backgroundColor:'#4f7a24',yAxisID:'y1',tension:.25},{type:'line',label:'เกษตรกร (พันราย)',data:D.lpYears.map(r=>r[2]),borderColor:'#1a72aa',backgroundColor:'#1a72aa',yAxisID:'y2',tension:.25,borderDash:[5,4]}]},options:{scales:{y:{title:{display:true,text:'แปลง'}},y1:{position:'right',grid:{drawOnChartArea:false},title:{display:true,text:'พันไร่'}},y2:{display:false}}}});
+const items=[...new Set(RN.flatMap(r=>D.regions[r].goods.map(g=>g.item.split(' (')[0])))];$('#c6s').innerHTML=items.map(i=>`<option>${esc(i)}</option>`).join('');
+$('#c7s').innerHTML=Object.keys(D.regions[RN[0]].vol).map(k=>`<option${k==='หมอดิน'?' selected':''}>${esc(k)}</option>`).join('');
+$('#fchips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const r=b.dataset.r;if(sel.has(r)&&sel.size>1)sel.delete(r);else sel.add(r);document.querySelectorAll('.chip').forEach(c=>{const on=sel.has(c.dataset.r);c.setAttribute('aria-pressed',on);c.style.background=on?RC[c.dataset.r]:'';c.style.color=on?'#fff':''});fillGroups();dash()};
+['#fgroup','#fmetric','#ftop','#c4s','#c6s','#c7s'].forEach(s=>$(s).onchange=dash);$('#c8x').onchange=B;
+$('#freset').onclick=()=>{RN.forEach(r=>sel.add(r));document.querySelectorAll('.chip').forEach(c=>{c.setAttribute('aria-pressed',true);c.style.background=RC[c.dataset.r];c.style.color=''});$('#fgroup').value='';$('#fmetric').value='ag';$('#ftop').value='25';fillGroups();dash()};
+fillGroups();dash();B();
+}else{$('#dkpi').textContent='โหลดไลบรารีกราฟไม่สำเร็จ ส่วนอื่นของหน้ายังใช้งานได้'}
+
+/* global search */
+const go=q=>{q=q.trim();const sec=$('#results');if(!q){sec.hidden=true;return}sec.hidden=false;const box=[];
+ const pv=D.prov.filter(p=>(p.name+p.group+p.region).includes(q));if(pv.length)box.push(['จังหวัด',pv.slice(0,20).map(p=>`<li><a href="#prov" data-p="${esc(p.name)}">${hl(p.name,q)}</a> · ${esc(p.group)} · เกษตร ${f(p.ag,3)} ล้านไร่</li>`)]);
+ const gd=[];D.natGoods.forEach(g=>{if(Object.values(g).join(' ').includes(q))gd.push(`<li>ประเทศ · ${hl(g.item,q)} · ${esc(g.area)} · ${esc(g.price)}</li>`)});RN.forEach(r=>D.regions[r].goods.forEach(g=>{if(Object.values(g).join(' ').includes(q))gd.push(`<li>${esc(short[r])} · ${hl(g.item,q)} · ${esc(g.area)} · ผลิตมาก: ${hl(g.top,q)}</li>`)}));if(gd.length)box.push(['สินค้าเกษตร',gd.slice(0,25)]);const vv=[];D.natVol.forEach(v=>{if(v[0].includes(q))vv.push(`<li>ประเทศ · ${hl(v[0],q)} ${f(v[2])} ราย (เป้าหมาย ${f(v[1])})</li>`)});RN.forEach(r=>Object.entries(D.regions[r].vol).forEach(([k,v])=>{if(k.includes(q))vv.push(`<li>${esc(short[r])} · ${hl(k,q)} ${f(v)} ราย</li>`)}));if(vv.length)box.push(['อาสาสมัครเกษตร',vv]);
+ const ln=[];D.pages.forEach(p=>{const A=p.text.split('\n');A.forEach((l,i)=>{if(l.toLowerCase().includes(q.toLowerCase())&&ln.length<60)ln.push(`<li><a href="#page-${p.p}" data-pg="${p.p}">หน้า ${p.p}</a> <button class="ref" data-open="${p.p}">ภาพ</button> · ${hl(l,q)} <span class="note">${esc((A[i+1]||'').slice(0,90))}</span></li>`)})});if(ln.length)box.push(['บรรทัดในข้อความต้นฉบับ',ln]);
+ $('#rh').textContent=box.length?`ผลการค้นหา “${q}”`:`ไม่พบ “${q}” ลองคำที่สั้นลง เช่น ชื่อพืชหรือชื่อจังหวัด`;
+ $('#rg').innerHTML=box.map(b=>`<div class="rc"><h3>${b[0]} (${b[1].length})</h3><ul>${b[1].join('')}</ul></div>`).join('');$('#tq').value=q;drawT();sec.scrollIntoView({behavior:'smooth'})};
+$('#sform').onsubmit=e=>{e.preventDefault();go($('#q').value)};
+$('#rg').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.dataset.p){$('#pq').value=a.dataset.p;drawP();showProv(a.dataset.p)}if(a.dataset.pg){const d=$('#page-'+a.dataset.pg);if(d)d.open=true}});
+}).catch(()=>{$('#cores').textContent='โหลดข้อมูลไม่สำเร็จ กรุณาเปิดหน้าใหม่'});
+}
+</script>
+</body>
+</html>
