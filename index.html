@@ -389,9 +389,10 @@ drawT();
 
 /* ---------- document viewer + references ---------- */
 let cur=1;
-const openDoc=(n,go=true,scrollThumb=go)=>{cur=n;const P=D.pages[n-1];$('#vimg').src=`pages/p${n}.jpg`;$('#vimg').alt=`หน้า ${n} ${P.title}`;$('#vopen').href=`pages/p${n}.jpg`;$('#vbadge').textContent=`หน้า ${n} / ${D.pages.length}`;$('#vtitle').textContent=P.title;
+const imgFb=(el,alt)=>{el.dataset.fb='';el.onerror=()=>{if(!el.dataset.fb){el.dataset.fb='1';el.src=alt;if(el.id==='vimg')$('#vopen').href=alt}}};
+const openDoc=(n,go=true,scrollThumb=go)=>{cur=n;const P=D.pages[n-1],vi=$('#vimg');imgFb(vi,`p${n}.jpg`);vi.src=`pages/p${n}.jpg`;vi.alt=`หน้า ${n} ${P.title}`;$('#vopen').href=`pages/p${n}.jpg`;$('#vbadge').textContent=`หน้า ${n} / ${D.pages.length}`;$('#vtitle').textContent=P.title;
  document.querySelectorAll('#thumbs button').forEach(b=>{const on=+b.dataset.n===n;b.setAttribute('aria-current',on);if(on&&scrollThumb){const t=$('#thumbs');const top=b.offsetTop-t.offsetTop;if(top<t.scrollTop||top+b.offsetHeight>t.scrollTop+t.clientHeight)t.scrollTo({top:Math.max(0,top-12),behavior:'smooth'})}});if(go)$('#doc').scrollIntoView({behavior:'smooth'})};
-$('#thumbs').innerHTML=D.pages.map(p=>`<button type="button" data-n="${p.p}" title="หน้า ${p.p} · ${esc(p.title)}"><span class="thumb-frame"><img src="pages/t${p.p}.jpg" alt="หน้า ${p.p}" loading="lazy"></span><span class="thumb-meta"><span class="thumb-num">หน้า ${p.p}</span><span class="thumb-title">${esc(p.title)}</span></span></button>`).join('');
+$('#thumbs').innerHTML=D.pages.map(p=>`<button type="button" data-n="${p.p}" title="หน้า ${p.p} · ${esc(p.title)}"><span class="thumb-frame"><img src="pages/t${p.p}.jpg" alt="หน้า ${p.p}" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='t${p.p}.jpg'}"></span><span class="thumb-meta"><span class="thumb-num">หน้า ${p.p}</span><span class="thumb-title">${esc(p.title)}</span></span></button>`).join('');
 $('#thumbs').onclick=e=>{const b=e.target.closest('button');if(b)openDoc(+b.dataset.n,false,false)};
 $('#vprev').onclick=()=>openDoc(cur>1?cur-1:D.pages.length,false,true);$('#vnext').onclick=()=>openDoc(cur<D.pages.length?cur+1:1,false,true);
 const zoom=()=>{$('#stage').classList.toggle('z');$('#vzoom').textContent=$('#stage').classList.contains('z')?'พอดีกรอบ':'ขยาย 2×'};$('#vzoom').onclick=zoom;$('#vimg').onclick=zoom;
